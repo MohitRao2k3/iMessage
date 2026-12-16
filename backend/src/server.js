@@ -4,6 +4,7 @@ import "dotenv/config";
 import connectDB from "./lib/db.js";
 import job from "./lib/cron.js";
 import clerkWebhook from "./webhooks/clerk.js";
+import authRoutes from "./routes/authRoutes.js";
 
 import fs from "fs"
 import path from "path"
@@ -23,9 +24,11 @@ app.use(clerkMiddleware({ apiKey: process.env.CLERK_API_KEY }));
 const publicDir = path.join(process.cwd(), "public");
 
 
-app.get("/home",(req,res)=>{
+app.get("/health",(req,res)=>{
   res.json("all ok");
 })
+
+app.use("/api/auth",authRoutes);
 
 // if the public directory exists, server the static files
 // this is for production build
