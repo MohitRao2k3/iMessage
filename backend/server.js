@@ -1,7 +1,11 @@
 import express from "express";
 import "dotenv/config";
-import connectDB from "./lib/db.js";
+import connectDB from "./src/lib/db.js";
 import cors from "cors";
+
+import fs from "fs"
+import path from "path"
+
 import { clerkMiddleware } from "@clerk/express";
 
 const app = express();
@@ -11,10 +15,25 @@ app.use(express.json());
 app.use(cors({allowOrigin: process.env.FRONTEND_URL, credentials: true}));
 app.use(clerkMiddleware({ apiKey: process.env.CLERK_API_KEY }));
 
+const publicDir = path.join(process.cwd(), "public");
 
 app.get("/home",(req,res)=>{
   res.json("all ok");
 })
+
+// if the public directory exists, server the static files
+// this is for production build
+if(fs.existsSync(publicDir)){
+  app.use(express.static(publicDir));
+
+  app.get("/{*any}",(req,res,next)=>{
+    res.sendFile(path.join(publicDir, "index.html"),(err)=>{
+      if(err){
+        next(err);
+      }
+    });
+  });
+}
 
 app.listen(PORT, () => {
   connectDB();
