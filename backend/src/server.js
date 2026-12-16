@@ -3,7 +3,7 @@ import "dotenv/config";
 import connectDB from "./lib/db.js";
 import cors from "cors";
 import job from "./lib/cron.js";
-import clerkWebhook from "./routes/clerk.js";
+import clerkWebhook from "./webhooks/clerk.js";
 
 import fs from "fs"
 import path from "path"
@@ -13,14 +13,15 @@ import { clerkMiddleware } from "@clerk/express";
 const app = express();
 const PORT = process.env.PORT;
 
+// its important you dont parse the webhook event date, it should be in raw format, otherwise the signature will not match
+app.use("/api/webhooks/clerk",express.raw({type: "application/json"}), clerkWebhook);
+
+app.use(express.json());
 app.use(cors({allowOrigin: process.env.FRONTEND_URL, credentials: true}));
 app.use(clerkMiddleware({ apiKey: process.env.CLERK_API_KEY }));
-app.use(express.json());
 
 const publicDir = path.join(process.cwd(), "public");
 
-// its important you dont parse the webhook event date, it should be in raw format, otherwise the signature will not match
-app.use("/api/webhooks/clerk",express.raw({type: "application/json"}), clerkWebhook);
 
 app.get("/home",(req,res)=>{
   res.json("all ok");
