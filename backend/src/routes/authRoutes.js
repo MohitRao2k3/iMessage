@@ -1,7 +1,9 @@
 import express from "express";
+import { protectRoute } from "../middlewares/authMiddleware.js";
+import { checkAuth } from "../controllers/authController.js";
 
 const router = express.Router();
 
-router.get("/check", checkAuth);
+router.get("/check",protectRoute, checkAuth);
 
 export default router;
