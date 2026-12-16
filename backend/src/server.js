@@ -3,6 +3,7 @@ import "dotenv/config";
 import connectDB from "./lib/db.js";
 import cors from "cors";
 import job from "./lib/cron.js";
+import clerkWebhook from "./routes/clerk.js";
 
 import fs from "fs"
 import path from "path"
@@ -12,9 +13,9 @@ import { clerkMiddleware } from "@clerk/express";
 const app = express();
 const PORT = process.env.PORT;
 
-app.use(express.json());
 app.use(cors({allowOrigin: process.env.FRONTEND_URL, credentials: true}));
 app.use(clerkMiddleware({ apiKey: process.env.CLERK_API_KEY }));
+app.use(express.json());
 
 const publicDir = path.join(process.cwd(), "public");
 
