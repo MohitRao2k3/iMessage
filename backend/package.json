@@ -7,7 +7,9 @@
   "type": "module",
   "main": "server.js",
   "scripts": {
-    "dev": "nodemon server.js"
+    "build" : "rm -rf dist && cp -r src dist",
+    "dev": "nodemon server.js",
+    "start" : "node server.js"
   },
   "dependencies": {
     "@clerk/express": "^2.1.106",
