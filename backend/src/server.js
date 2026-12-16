@@ -18,6 +18,9 @@ app.use(clerkMiddleware({ apiKey: process.env.CLERK_API_KEY }));
 
 const publicDir = path.join(process.cwd(), "public");
 
+// its important you dont parse the webhook event date, it should be in raw format, otherwise the signature will not match
+app.use("/api/webhooks/clerk",express.raw({type: "application/json"}), clerkWebhook);
+
 app.get("/home",(req,res)=>{
   res.json("all ok");
 })
