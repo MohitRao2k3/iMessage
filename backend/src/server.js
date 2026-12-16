@@ -2,7 +2,7 @@ import express from "express";
 import "dotenv/config";
 import connectDB from "./lib/db.js";
 import cors from "cors";
-import job from "./lib/job.js";
+import job from "./lib/cron.js";
 
 import fs from "fs"
 import path from "path"
